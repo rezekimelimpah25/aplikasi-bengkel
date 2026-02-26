@@ -1,0 +1,35 @@
+<h2>Order Baru</h2>
+
+<form method="post">
+    Nama Customer:<br>
+    <input name="nama" required><br><br>
+
+    Produk:<br>
+    <input name="produk" required><br><br>
+
+    Mobil:<br>
+    <input name="mobil" required><br><br>
+
+    Harga:<br>
+    <input name="harga" type="number" required><br><br>
+
+    DP:<br>
+    <input name="dp" type="number" value="0"><br><br>
+
+    <label>Upah Tukang</label><br>
+    <input type="number" name="upah_tukang" required><br><br>
+
+    <label>Tukang</label><br>
+    <select name="tukang" required>
+        <option value="">-- Pilih Tukang --</option>
+        {% for t in tukang %}
+            <option value="{{ t[1] }}">{{ t[1] }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <button type="submit">Simpan</button>
+</form>
+
+<br>
+<a href="/order">⬅ Kembali</a>

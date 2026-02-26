@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kuitansi Pelunasan</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .box {
+            width: 750px;
+            margin: auto;
+            background: #fff;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 35px 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .kop {
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .kop h1 {
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .kop p {
+            margin: 2px 0;
+            font-size: 14px;
+        }
+
+        .garis-tebal {
+            border-top: 3px solid #000;
+            margin-top: 10px;
+        }
+
+        .garis-tipis {
+            border-top: 1px solid #000;
+            margin-top: 3px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+            letter-spacing: 3px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        td {
+            padding: 6px 8px;
+            font-size: 14px;
+        }
+
+        .info-table td:first-child {
+            width: 200px;
+            font-weight: 500;
+        }
+
+        .jumlah-box {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px dashed #999;
+            background: #f9fafb;
+            text-align: center;
+        }
+
+        .jumlah {
+            font-size: 26px;
+            font-weight: bold;
+            color: #1e7e34;
+            margin: 5px 0;
+        }
+
+        .terbilang {
+            font-style: italic;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .status {
+            margin-top: 15px;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .lunas {
+            background: #28a745;
+            color: #fff;
+        }
+
+        .belum {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 18px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .ttd {
+            margin-top: 70px;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        @media print {
+            body {
+                background: none;
+            }
+            .box {
+                box-shadow: none;
+                border: 1px solid #000;
+            }
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <!-- KOP -->
+    <div class="kop">
+        <h1>CITRA SURIP BEMPER (CSB)</h1>
+        <p>Jln. Gajahmada Kec. Binjai Timur Kota Binjai</p>
+        <p>WA 081375535557</p>
+    </div>
+
+    <hr class="garis-tebal">
+    <hr class="garis-tipis">
+
+    <h2>KUITANSI PELUNASAN</h2>
+
+    <table class="info-table">
+        <tr>
+            <td>No Kuitansi</td>
+            <td>: <b>{{ no_kuitansi if no_kuitansi else '-' }}</b></td>
+        </tr>
+        <tr>
+            <td>Kode Order</td>
+            <td>: {{ order['kode_order'] }}</td>
+        </tr>
+        <tr>
+            <td>Nama Customer</td>
+            <td>: {{ order['nama_customer'] }}</td>
+        </tr>
+        <tr>
+            <td>No HP</td>
+            <td>: {{ order['no_hp'] }}</td>
+        </tr>
+        <tr>
+            <td>Mobil</td>
+            <td>: {{ order['mobil'] }}</td>
+        </tr>
+        <tr>
+            <td>Produk</td>
+            <td>: {{ order['produk'] }}</td>
+        </tr>
+    </table>
+
+    <div class="jumlah-box">
+        <p>Telah diterima uang sejumlah:</p>
+        <div class="jumlah">
+            Rp {{ "{:,.0f}".format(sisa) }}
+        </div>
+        <div class="terbilang">
+            {{ terbilang }}
+        </div>
+    </div>
+
+    <p style="margin-top:15px;">
+        Sebagai pelunasan pembuatan
+        <b>{{ order['produk'] }} Mobil {{ order['mobil'] }}</b>
+    </p>
+
+    <div class="status">
+        Status:
+        {% if order['status'] == 'LUNAS' %}
+            <span class="badge lunas">LUNAS</span>
+        {% else %}
+            <span class="badge belum">BELUM LUNAS</span>
+        {% endif %}
+    </div>
+
+    {% if order['status'] != 'LUNAS' %}
+        <form action="/proses_pelunasan/{{ order['id'] }}" method="POST">
+            <button type="submit">Proses Pelunasan</button>
+        </form>
+    {% endif %}
+
+    <div class="ttd">
+        <p>Binjai, {{ tanggal }}</p>
+        <p>Pemilik Bengkel</p>
+        <br><br><br>
+        <p><b>________________________</b></p>
+    </div>
+
+</div>
+
+<br>
+<center>
+    <button onclick="window.print()">Print</button>
+</center>
+
+</body>
+</html>

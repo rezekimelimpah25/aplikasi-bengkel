@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daftar Pesanan</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f0f4f8; /* putih kebiruan lembut */
+}
+
+/* Topbar */
+.topbar{
+    height:60px;
+    background:#1e3a8a; /* biru tua profesional */
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+    color:white;
+}
+
+/* Card */
+.card-custom{
+    border-radius:12px;
+    border:none;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    overflow:hidden;
+    background:white;
+}
+
+/* Judul tabel */
+.table-title{
+    background:#2563eb; /* biru cerah */
+    color:white;
+    padding:15px 20px;
+    font-weight:600;
+    font-size:16px;
+    letter-spacing:0.5px;
+}
+
+/* Table */
+.table-custom{
+    font-size:13px;
+    margin-bottom:0;
+    background:white;
+}
+
+.table-custom thead{
+    background:#e0f2fe; /* biru sangat muda */
+    text-transform:uppercase;
+    font-size:12px;
+    color:#1e3a8a; /* biru tua */
+}
+
+.table-custom th,
+.table-custom td{
+    padding:8px;
+    white-space:nowrap;
+    vertical-align:middle;
+    color:#1f2937; /* abu gelap untuk teks */
+}
+
+.table-custom tbody tr:hover{
+    background:#dbeafe; /* hover biru lembut */
+}
+
+/* Tombol */
+.action-buttons{
+    display:flex;
+    gap:5px;
+    justify-content:center;
+}
+
+.btn-action{
+    font-size:11px;
+    padding:4px 10px;
+    border-radius:12px;
+    border:none;
+    color:white;
+    font-weight:500;
+}
+
+.btn-edit{background:#3b82f6;}     /* biru sedang */
+.btn-biaya{background:#6366f1;}    /* ungu biru profesional */
+.btn-upah{background:#10b981;}     /* hijau lembut untuk bayar/upah */
+.btn-hapus{background:#ef4444;}    /* merah lembut untuk hapus */
+
+.btn-action:hover{
+    opacity:0.85;
+    color:white;
+}
+
+/* Badge */
+.badge{
+    font-size:11px;
+    font-weight:500;
+    padding:4px 8px;
+    border-radius:8px;
+}
+
+.badge-success{background:#10b981; color:white;} /* hijau profesional */
+.badge-danger{background:#ef4444; color:white;}  /* merah */
+.badge-primary{background:#3b82f6; color:white;} /* biru */
+.badge-secondary{background:#6b7280; color:white;} /* abu gelap */
+.badge-dark{background:#1f2937; color:white;}      /* hitam kebiruan */
+.badge-warning{background:#fbbf24; color:#1f2937;} /* kuning profesional */
+
+</style>
+
+</head>
+<body>
+
+<div class="topbar">
+    <h5>Daftar Pesanan</h5>
+    <div>
+        <a href="/order/tambah" class="btn btn-primary btn-sm me-2">
+            <i class="fa fa-plus"></i> Tambah
+        </a>
+        <a href="{{ url_for('menu') }}" class="btn btn-outline-danger btn-sm">
+            ⬅ Menu
+        </a>
+    </div>
+</div>
+
+<div class="container-fluid mt-4">
+
+<div class="card card-custom">
+
+<div class="table-title">
+    Data Order Bengkel
+</div>
+
+<div class="p-3">
+
+<!-- Show entries & Search -->
+<div class="d-flex justify-content-between align-items-center mb-2">
+
+    <div>
+        Show 
+        <select id="rowsPerPage" class="form-select form-select-sm d-inline-block" style="width:80px;">
+            <option value="8" selected>8</option>
+            <option value="16">16</option>
+            <option value="24">24</option>
+        </select>
+        entries
+    </div>
+
+    <div>
+        Search ID Order:
+        <input type="text" id="searchInput" 
+               class="form-control form-control-sm d-inline-block" 
+               style="width:200px;" 
+               placeholder="Cari CSB...">
+    </div>
+
+</div>
+
+<div style="overflow-x:auto;">
+
+<table class="table table-bordered table-hover table-custom text-center">
+
+<thead>
+<tr>
+<th>No</th>
+<th>Kode</th>
+<th>Tanggal</th>
+<th>Customer</th>
+<th>No HP</th>
+<th>Produk</th>
+<th>Mobil</th>
+<th>Harga</th>
+<th>DP</th>
+<th>Upah Bayar/Total</th>
+<th>Tukang</th>
+<th>Status Upah</th>
+<th>Status</th>
+<th>Biaya</th>
+<th>Laba</th>
+<th width="260">Aksi</th>
+</tr>
+</thead>
+
+<tbody id="tableBody">
+
+{% for o in orders %}
+<tr>
+<td>{{ loop.index }}</td>
+<td><strong>
+CSB{{ o["tgl_masuk"][:4] }}{{ "%03d"|format(o["id"] or 0) }}
+</strong></td>
+<td>{{ o["tgl_masuk"][:10] }}</td>
+<td>{{ o["nama_customer"] }}</td>
+<td>{{ o["no_hp"] }}</td>
+<td>{{ o["produk"] }}</td>
+<td>{{ o["mobil"] }}</td>
+<td>Rp {{ "{:,}".format(o["harga"] or 0) }}</td>
+<td>Rp {{ "{:,}".format(o["dp"] or 0) }}</td>
+<td>
+Rp {{ "{:,}".format(o["total_bayar_upah"] or 0) }} /
+{{ "{:,}".format(o["upah_tukang"] or 0) }}
+</td>
+<td>{{ o["tukang"] }}</td>
+
+<td>
+{% if o["status_upah"] == "LUNAS" %}
+<span class="badge bg-success">LUNAS</span>
+{% else %}
+<span class="badge bg-danger">BELUM</span>
+{% endif %}
+</td>
+
+<td>
+{% if o["status"] == "selesai" %}
+    <span class="badge bg-success">Selesai</span>
+{% elif o["status"] == "proses" %}
+    <span class="badge bg-primary">Proses</span>
+{% elif o["status"] == "baru" %}
+    <span class="badge bg-secondary">Baru</span>
+{% elif o["status"] == "diambil" %}
+    <span class="badge bg-dark">Diambil</span>
+{% else %}
+    <span class="badge bg-warning text-dark">{{ o["status"] }}</span>
+{% endif %}
+</td>
+
+<!-- KOLOM BIAYA BARU -->
+<td class="text-danger fw-bold">
+Rp {{ "{:,}".format(o["total_biaya"] or 0) }}
+</td>
+
+<td class="fw-bold text-danger">
+Rp {{ "{:,}".format(o["laba"] or 0) }}
+</td>
+
+<td>
+<div class="action-buttons">
+<a href="/order/edit/{{ o['id'] }}" class="btn btn-action btn-edit">Edit</a>
+<a href="/order/{{ o['id'] }}/biaya" class="btn btn-action btn-biaya">Biaya</a>
+<a href="/upah/{{ o['id'] }}" class="btn btn-action btn-upah">Upah</a>
+<a href="/kuitansi/{{ o['id'] }}" class="btn btn-action btn-upah">Kuitansi</a>
+<a href="/pelunasan/{{ o['id'] }}" class="btn btn-action btn-upah">Pelunasan</a>
+<a href="/order/hapus/{{ o['id'] }}" 
+class="btn btn-action btn-hapus"
+onclick="return confirm('Yakin hapus?')">Hapus</a>
+</div>
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+</table>
+
+</div>
+
+<!-- Info & Pagination -->
+<div class="d-flex justify-content-between align-items-center mt-3">
+
+<div id="tableInfo"></div>
+
+<nav>
+<ul class="pagination pagination-sm mb-0" id="pagination"></ul>
+</nav>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+
+let tableBody = document.getElementById("tableBody");
+let allRows = Array.from(tableBody.querySelectorAll("tr"));
+
+let currentPage = 1;
+let rowsPerPage = 8;
+
+function renderTable(){
+    let search = document.getElementById("searchInput").value.toLowerCase();
+
+    let filtered = allRows.filter(row =>
+        row.cells[1].innerText.toLowerCase().includes(search)
+    );
+
+    let total = filtered.length;
+    let totalPages = Math.ceil(total / rowsPerPage);
+
+    if(currentPage > totalPages) currentPage = 1;
+
+    tableBody.innerHTML = "";
+
+    let start = (currentPage-1)*rowsPerPage;
+    let end = start + rowsPerPage;
+
+    filtered.slice(start,end).forEach(row=>{
+        tableBody.appendChild(row);
+    });
+
+    document.getElementById("tableInfo").innerHTML =
+        total === 0 ?
+        "Showing 0 to 0 of 0 entries" :
+        `Showing ${start+1} to ${Math.min(end,total)} of ${total} entries`;
+
+    renderPagination(totalPages);
+}
+
+function renderPagination(totalPages){
+    let pagination = document.getElementById("pagination");
+    pagination.innerHTML = "";
+
+    let prev = `<li class="page-item ${currentPage===1?'disabled':''}">
+        <a class="page-link" href="#">Previous</a></li>`;
+    pagination.innerHTML += prev;
+
+    for(let i=1;i<=totalPages;i++){
+        pagination.innerHTML +=
+        `<li class="page-item ${i===currentPage?'active':''}">
+            <a class="page-link" href="#">${i}</a></li>`;
+    }
+
+    let next = `<li class="page-item ${currentPage===totalPages?'disabled':''}">
+        <a class="page-link" href="#">Next</a></li>`;
+    pagination.innerHTML += next;
+
+    Array.from(pagination.querySelectorAll("a")).forEach((el,index)=>{
+        el.onclick = function(e){
+            e.preventDefault();
+            if(el.innerText==="Previous" && currentPage>1) currentPage--;
+            else if(el.innerText==="Next" && currentPage<totalPages) currentPage++;
+            else if(!isNaN(el.innerText)) currentPage=parseInt(el.innerText);
+            renderTable();
+        }
+    });
+}
+
+document.getElementById("rowsPerPage").addEventListener("change",function(){
+    rowsPerPage=parseInt(this.value);
+    currentPage=1;
+    renderTable();
+});
+
+document.getElementById("searchInput").addEventListener("keyup",function(){
+    currentPage=1;
+    renderTable();
+});
+
+renderTable();
+
+</script>
+
+</body>
+</html>

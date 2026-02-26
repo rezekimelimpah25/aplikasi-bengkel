@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Data Tukang</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6f9;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+/* HEADER */
+.header{
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:20px;
+    color:#1e2f55;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    border:1px solid #e3e6ea;
+    margin-bottom:25px;
+}
+
+/* FORM GRID */
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px 20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    font-size:13px;
+    margin-bottom:4px;
+    color:#555;
+}
+
+input, textarea{
+    padding:8px 10px;
+    border-radius:6px;
+    border:1px solid #dcdfe3;
+    font-size:13px;
+}
+
+textarea{
+    resize:none;
+    height:70px;
+}
+
+input:focus, textarea:focus{
+    outline:none;
+    border-color:#1e6bff;
+}
+
+/* BUTTON */
+.btn{
+    padding:8px 14px;
+    border:none;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+    transition:0.2s;
+}
+
+.btn-primary{
+    background:#1e6bff;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#1554d1;
+}
+
+.btn-edit{
+    background:#f4a261;
+    color:white;
+}
+
+.btn-delete{
+    background:#e63946;
+    color:white;
+}
+
+/* TABLE */
+.table-title{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:10px;
+    color:#333;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border:1px solid #e3e6ea;
+    font-size:13px;
+}
+
+th, td{
+    padding:9px 10px;
+    border-bottom:1px solid #eee;
+}
+
+th{
+    background:#1e2f55;
+    color:white;
+    text-align:left;
+}
+
+td:nth-child(1){
+    width:50px;
+    text-align:center;
+}
+
+td:nth-child(3){
+    width:90px;
+}
+
+td:nth-child(7){
+    width:130px;
+    text-align:center;
+}
+
+tr:hover{
+    background:#f7faff;
+}
+
+/* BACK */
+.back{
+    display:inline-block;
+    margin-top:20px;
+    font-size:13px;
+    text-decoration:none;
+    color:#1e6bff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        👷 Data Tukang
+    </div>
+
+    <!-- FORM -->
+    <div class="card">
+        <form method="post">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Nama Tukang</label>
+                    <input type="text" name="nama" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal Lahir</label>
+                    <input type="date" name="tgl_lahir" required>
+                </div>
+
+                <div class="form-group">
+                    <label>No HP</label>
+                    <input type="text" name="no_hp">
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal Masuk Kerja</label>
+                    <input type="date" name="tgl_masuk" required>
+                </div>
+
+                <div class="form-group" style="grid-column:1 / span 2;">
+                    <label>Alamat</label>
+                    <textarea name="alamat"></textarea>
+                </div>
+
+            </div>
+
+            <br>
+            <button type="submit" class="btn btn-primary">
+                💾 Simpan Tukang
+            </button>
+
+        </form>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-title">Daftar Tukang</div>
+
+    <table>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Umur</th>
+            <th>No HP</th>
+            <th>Alamat</th>
+            <th>Tgl Masuk</th>
+            <th>Aksi</th>
+        </tr>
+
+        {% for t in tukang %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ t.nama }}</td>
+            <td>{{ t.umur }} th</td>
+            <td>{{ t.no_hp }}</td>
+            <td>{{ t.alamat }}</td>
+            <td>{{ t.tgl_masuk }}</td>
+            <td>
+                <a href="/tukang/edit/{{ t.id }}" class="btn btn-edit">Edit</a>
+                <a href="/tukang/hapus/{{ t.id }}"
+                   onclick="return confirm('Hapus tukang ini?')"
+                   class="btn btn-delete">Hapus</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/" class="back">⬅ Kembali ke Menu</a>
+
+</div>
+
+</body>
+</html>

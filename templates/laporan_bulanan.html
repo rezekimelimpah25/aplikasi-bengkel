@@ -1,0 +1,30 @@
+<h2>Laporan Bulanan</h2>
+
+<form method="POST">
+    <input type="month" name="bulan" required>
+    <button type="submit">Tampilkan</button>
+</form>
+
+{% if data %}
+<hr>
+<button onclick="window.print()">Print</button>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Tanggal</th>
+    <th>Customer</th>
+    <th>Harga</th>
+</tr>
+{% for d in data %}
+<tr>
+    <td>{{ d.id_order }}</td>
+    <td>{{ d.tgl_masuk }}</td>
+    <td>{{ d.customer }}</td>
+    <td>{{ d.harga }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Total: Rp {{ total }}</h3>
+{% endif %}

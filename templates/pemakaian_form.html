@@ -1,0 +1,60 @@
+<h2>Pemakaian Barang – {{ order["produk"] }}</h2>
+
+<form method="post">
+    Barang:<br>
+    <select name="pengeluaran_id" required onchange="setHarga(this)">
+        <option value="">-- pilih barang --</option>
+        {% for b in barang %}
+        <option value="{{ b['id'] }}"
+                data-harga="{{ b['harga_satuan'] }}">
+            {{ b['nama_barang'] }} (stok {{ b['qty'] }} {{ b['satuan'] }})
+        </option>
+        {% endfor %}
+    </select><br><br>
+
+    Qty Pakai:<br>
+    <input type="number" step="0.01" name="qty_pakai" required><br><br>
+
+    Harga Satuan:<br>
+    <input type="number" name="harga_satuan" id="harga_satuan" readonly><br><br>
+
+    Keterangan:<br>
+    <input type="text" name="keterangan"><br><br>
+
+    <button type="submit">Simpan Pemakaian</button>
+</form>
+
+<hr>
+
+<h3>Riwayat Pemakaian</h3>
+<table border="1" cellpadding="5">
+<tr>
+    <th>Tanggal</th>
+    <th>Barang</th>
+    <th>Qty</th>
+    <th>Harga Satuan</th>
+    <th>Total</th>
+    <th>Keterangan</th>
+</tr>
+
+{% for p in pemakaian %}
+<tr>
+    <td>{{ p["tanggal"] }}</td>
+    <td>{{ p["nama_barang"] }}</td>
+    <td>{{ p["qty_pakai"] }} {{ p["satuan"] }}</td>
+    <td>{{ p["harga_satuan"] }}</td>
+    <td>{{ p["total_biaya"] }}</td>
+    <td>{{ p["keterangan"] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/order"><button>Kembali</button></a>
+
+<script>
+function setHarga(el) {
+    let harga = el.options[el.selectedIndex].dataset.harga;
+    document.getElementById("harga_satuan").value = harga || "";
+}
+</script>

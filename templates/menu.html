@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CS Bemper</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#e0f2ff,#f5f7ff,#e8eaff);
+    overflow-x:hidden;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:40px 20px 20px;
+    font-size:28px;
+    font-weight:700;
+    background:linear-gradient(90deg,#1e6bff,#6a5acd);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+/* GRID */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+/* CARD 3D FLOAT */
+.menu-card{
+    background:rgba(255,255,255,0.6);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:35px 25px;
+    text-align:center;
+    text-decoration:none;
+    color:#333;
+    box-shadow:
+        10px 10px 25px rgba(0,0,0,0.08),
+        -10px -10px 25px rgba(255,255,255,0.8);
+    transition:0.35s ease;
+    position:relative;
+}
+
+.menu-card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:
+        0 20px 40px rgba(30,107,255,0.25);
+}
+
+/* ICON */
+.menu-icon{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+/* TITLE */
+.menu-title{
+    font-size:16px;
+    font-weight:600;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    margin-top:60px;
+    font-size:13px;
+    color:#777;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+    CS BEMPER SYSTEM
+</div>
+
+<div class="container">
+
+    <div class="menu-grid">
+
+        <a href="/order" class="menu-card">
+            <div class="menu-icon">📦</div>
+            <div class="menu-title">Order</div>
+        </a>
+
+        <a href="/pengeluaran" class="menu-card">
+            <div class="menu-icon">💸</div>
+            <div class="menu-title">Pengeluaran</div>
+        </a>
+
+        <a href="/tukang" class="menu-card">
+            <div class="menu-icon">👷</div>
+            <div class="menu-title">Data Tukang</div>
+        </a>
+
+        <a href="/laporan" class="menu-card">
+            <div class="menu-icon">📊</div>
+            <div class="menu-title">Laporan</div>
+        </a>
+
+        <a href="/laporan/produk-bulanan" class="menu-card">
+            <div class="menu-icon">📅</div>
+            <div class="menu-title">Produk Bulanan</div>
+        </a>
+
+        <a href="/laporan_bulanan" class="menu-card">
+            <div class="menu-icon">📈</div>
+            <div class="menu-title">Laporan Bulanan</div>
+        </a>
+
+        <a href="/laporan_per_produk" class="menu-card">
+            <div class="menu-icon">📑</div>
+            <div class="menu-title">Per Produk</div>
+        </a>
+
+               
+        <a href="/print" class="menu-card">
+            <div class="menu-icon">🖨️</div>
+            <div class="menu-title">Print</div>
+        </a>
+
+    </div>
+
+    <div class="footer">
+        © 2026 CS Bemper • Premium UI
+    </div>
+
+</div>
+
+</body>
+</html>

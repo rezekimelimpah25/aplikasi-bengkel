@@ -1,0 +1,56 @@
+<h2>📊 Laporan Produk Per Bulan</h2>
+
+<a href="/" class="btn">⬅ Menu</a>
+
+<style>
+.btn{
+    padding:8px 14px;
+    background:#ff9800;
+    color:#000;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+table{
+    border-collapse:collapse;
+    width:100%;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:6px;
+    text-align:center;
+}
+
+.profit{color:green;font-weight:bold}
+.loss{color:red;font-weight:bold}
+</style>
+
+<table>
+<tr>
+    <th>No</th>
+    <th>Bulan</th>
+    <th>Produk</th>
+    <th>Total Order</th>
+    <th>Total Harga</th>
+    <th>Total Biaya</th>
+    <th>Total Upah</th>
+    <th>Laba</th>
+</tr>
+
+{% for d in data %}
+<tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ d.bulan }}</td>
+    <td>{{ d.produk }}</td>
+    <td>{{ d.total_order }}</td>
+    <td>Rp {{ "{:,}".format(d.total_harga or 0) }}</td>
+    <td>Rp {{ "{:,}".format(d.total_biaya or 0) }}</td>
+    <td>Rp {{ "{:,}".format(d.total_upah or 0) }}</td>
+    <td class="{{ 'profit' if d.laba >= 0 else 'loss' }}">
+        Rp {{ "{:,}".format(d.laba or 0) }}
+    </td>
+</tr>
+{% endfor %}
+</table>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Data Tukang</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6f9;
+}
+
+/* CONTAINER */
+.container{
+    max-width:800px;
+    margin:50px auto;
+    padding:0 20px;
+}
+
+/* HEADER */
+.header{
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:20px;
+    color:#1e2f55;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    border:1px solid #e3e6ea;
+}
+
+/* FORM GRID */
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px 20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    font-size:13px;
+    margin-bottom:5px;
+    color:#555;
+}
+
+input, textarea{
+    padding:9px 10px;
+    border-radius:6px;
+    border:1px solid #dcdfe3;
+    font-size:13px;
+}
+
+textarea{
+    resize:none;
+    height:80px;
+}
+
+input:focus, textarea:focus{
+    outline:none;
+    border-color:#1e6bff;
+    box-shadow:0 0 4px rgba(30,107,255,0.2);
+}
+
+/* BUTTON */
+.btn{
+    padding:8px 16px;
+    border:none;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+    transition:0.2s;
+}
+
+.btn-primary{
+    background:#1e6bff;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#1554d1;
+}
+
+.btn-secondary{
+    background:#6c757d;
+    color:white;
+}
+
+.btn-secondary:hover{
+    background:#545b62;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        ✏️ Edit Data Tukang
+    </div>
+
+    <div class="card">
+
+        <form method="post">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Nama Tukang</label>
+                    <input type="text" name="nama"
+                           value="{{ tukang.nama }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal Lahir</label>
+                    <input type="date" name="tgl_lahir"
+                           value="{{ tukang.tgl_lahir }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>No HP</label>
+                    <input type="text" name="no_hp"
+                           value="{{ tukang.no_hp }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal Masuk Kerja</label>
+                    <input type="date" name="tgl_masuk"
+                           value="{{ tukang.tgl_masuk }}" required>
+                </div>
+
+                <div class="form-group" style="grid-column:1 / span 2;">
+                    <label>Alamat</label>
+                    <textarea name="alamat">{{ tukang.alamat }}</textarea>
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit" class="btn btn-primary">
+                💾 Update Data
+            </button>
+
+            <a href="/tukang" class="btn btn-secondary">
+                Batal
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

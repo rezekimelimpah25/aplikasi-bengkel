@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Biaya Produksi</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6f9;
+}
+
+/* CONTAINER LEBIH RAPI */
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.btn-secondary{
+    background:#3608eb;
+    color:white;
+}
+
+.btn-secondary:hover{
+    background:#087ef4;
+}
+
+/* HEADER LEBIH SIMPLE */
+.header{
+    background:#1e2f55;
+    color:white;
+    padding:14px 20px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:15px;
+}
+
+/* CARD LEBIH CLEAN */
+.card{
+    background:white;
+    padding:18px;
+    border-radius:8px;
+    margin-top:18px;
+    border:1px solid #e3e6ea;
+}
+
+/* SUMMARY LEBIH KECIL */
+.summary{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.summary h4{
+    margin:0;
+    font-size:13px;
+    color:#777;
+}
+
+.summary h2{
+    margin:6px 0 0;
+    font-size:20px;
+}
+
+.blue{color:#1e6bff;}
+.red{color:#e63946;}
+.green{color:#2a9d8f;}
+
+/* FORM */
+.form-grid{
+    display:grid;
+    grid-template-columns: 1fr 180px 120px;
+    gap:15px;
+    align-items:end;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    font-size:13px;
+    margin-bottom:4px;
+    color:#555;
+}
+
+input{
+    padding:7px 9px;
+    border-radius:6px;
+    border:1px solid #dcdfe3;
+    font-size:13px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#1e6bff;
+}
+
+/* BUTTON LEBIH MODERN */
+.btn{
+    padding:7px 14px;
+    border:none;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.btn-primary{
+    background:#1e6bff;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#1554d1;
+}
+
+.btn-edit{
+    background:#f4a261;
+    color:white;
+}
+
+.btn-delete{
+    background:#e63946;
+    color:white;
+}
+
+/* TABLE LEBIH CLEAN */
+.table-title{
+    margin-top:25px;
+    margin-bottom:10px;
+    font-size:15px;
+    color:#333;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border:1px solid #e3e6ea;
+    font-size:13px;
+}
+
+th, td{
+    padding:8px 10px;
+    border-bottom:1px solid #eee;
+}
+
+th{
+    background:#1e2f55;
+    color:white;
+    text-align:left;
+}
+
+td:nth-child(1){
+    width:50px;
+    text-align:center;
+}
+
+td:nth-child(3){
+    width:130px;
+    text-align:right;
+}
+
+td:nth-child(4){
+    width:120px;
+    text-align:center;
+}
+
+td:nth-child(5){
+    width:140px;
+    text-align:center;
+}
+
+tr:hover{
+    background:#f7faff;
+}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div>📊 BIAYA PRODUKSI</div>
+        <div><b>{{ order["produk"] }}</b> - {{ order["mobil"] }}</div>
+    </div>
+
+    <div style="margin-top:12px;">
+    <a href="/order">
+        <button class="btn btn-secondary">
+            ⬅ Kembali ke Form Order
+        </button>
+    </a>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary">
+        <div class="card">
+            <h4>Harga Pesanan</h4>
+            <h2 class="blue">Rp {{ "{:,}".format(order["harga"]) }}</h2>
+        </div>
+
+        <div class="card">
+            <h4>Total Biaya</h4>
+            <h2 class="red">Rp {{ "{:,}".format(total_biaya) }}</h2>
+        </div>
+
+        <div class="card">
+            <h4>Laba</h4>
+            <h2 class="green">Rp {{ "{:,}".format(laba) }}</h2>
+        </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="card">
+        <h3>+ Tambah Pengeluaran</h3>
+        <form method="post">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Nama Pengeluaran</label>
+                    <input type="text" name="nama_pengeluaran" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Jumlah (Rp)</label>
+                    <input type="number" name="jumlah" required>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">
+                        + Tambah
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <!-- TABLE -->
+    <h3 class="table-title">📋 Daftar Pengeluaran</h3>
+
+    <table>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Nominal</th>
+            <th>Tanggal</th>
+            <th>Aksi</th>
+        </tr>
+
+        {% for b in biaya %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ b["nama_pengeluaran"] }}</td>
+            <td style="color:#e63946;">
+                Rp {{ "{:,}".format(b["nominal"]) }}
+            </td>
+            <td>{{ b["tanggal"] }}</td>
+            <td>
+                <a href="/biaya/edit/{{ b['id'] }}">
+                    <button class="btn btn-edit">Edit</button>
+                </a>
+                <a href="/biaya/hapus/{{ b['id'] }}"
+                   onclick="return confirm('Hapus biaya ini?')">
+                    <button class="btn btn-delete">Hapus</button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

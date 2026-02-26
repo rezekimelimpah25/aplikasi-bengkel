@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Biaya</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0d6efd, #ffffff);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 420px;
+            margin: 80px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #0d6efd;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="text"].rupiah {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #fd7e14;
+            box-shadow: 0 0 5px rgba(253,126,20,0.5);
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(45deg, #fd7e14, #0d6efd);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #fd7e14;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #0d6efd;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Biaya</h2>
+
+    <form method="post">
+        <label>Nama Pengeluaran</label>
+        <input type="text" name="nama_pengeluaran"
+               value="{{ biaya['nama_pengeluaran'] }}" required>
+
+        <label>Nominal (Rp)</label>
+        <!-- Input tampilan -->
+        <input type="text" id="rupiah" class="rupiah"
+               value="{{ biaya['nominal'] }}" required>
+
+        <!-- Hidden input untuk kirim angka asli ke Flask -->
+        <input type="hidden" name="nominal" id="nominal_hidden">
+
+        <button type="submit" class="btn">💾 Simpan Perubahan</button>
+    </form>
+
+    <a href="/order/{{ biaya['order_id'] }}/biaya" class="back">
+        ⬅ Kembali ke Daftar Biaya
+    </a>
+</div>
+
+<script>
+    const rupiahInput = document.getElementById("rupiah");
+    const hiddenInput = document.getElementById("nominal_hidden");
+
+    function formatRupiah(angka) {
+        let number_string = angka.replace(/[^,\d]/g, "").toString();
+        let split = number_string.split(",");
+        let sisa = split[0].length % 3;
+        let rupiah = split[0].substr(0, sisa);
+        let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+
+        if (ribuan) {
+            let separator = sisa ? "." : "";
+            rupiah += separator + ribuan.join(".");
+        }
+
+        return rupiah ? "Rp " + rupiah : "";
+    }
+
+    rupiahInput.addEventListener("keyup", function() {
+        this.value = formatRupiah(this.value);
+        hiddenInput.value = this.value.replace(/[^0-9]/g, "");
+    });
+
+    // Saat halaman load → format otomatis
+    window.onload = function() {
+        if (rupiahInput.value !== "") {
+            rupiahInput.value = formatRupiah(rupiahInput.value);
+            hiddenInput.value = rupiahInput.value.replace(/[^0-9]/g, "");
+        }
+    };
+</script>
+
+</body>
+</html>

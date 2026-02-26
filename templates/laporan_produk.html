@@ -1,0 +1,40 @@
+<h2>📦 Laporan Produk (Per Order)</h2>
+
+<a href="/" class="btn">⬅ Menu</a>
+
+<style>
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:6px;text-align:center}
+.profit{color:green;font-weight:bold}
+.loss{color:red;font-weight:bold}
+</style>
+
+<table>
+<tr>
+    <th>No</th>
+    <th>ID Order</th>
+    <th>Tanggal</th>
+    <th>Produk</th>
+    <th>Mobil</th>
+    <th>Harga</th>
+    <th>Total Biaya</th>
+    <th>Total Upah</th>
+    <th>Laba</th>
+</tr>
+
+{% for d in data %}
+<tr>
+    <td>{{ loop.index }}</td>
+    <td>#{{ d.id }}</td>
+    <td>{{ d.tgl_masuk[:16] }}</td>
+    <td>{{ d.produk }}</td>
+    <td>{{ d.mobil }}</td>
+    <td>Rp {{ "{:,}".format(d.harga) }}</td>
+    <td>Rp {{ "{:,}".format(d.total_biaya) }}</td>
+    <td>Rp {{ "{:,}".format(d.total_upah) }}</td>
+    <td class="{{ 'profit' if d.laba >= 0 else 'loss' }}">
+        Rp {{ "{:,}".format(d.laba) }}
+    </td>
+</tr>
+{% endfor %}
+</table>

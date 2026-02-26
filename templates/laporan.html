@@ -1,0 +1,43 @@
+<h2>📊 Laporan Keuangan</h2>
+
+<a href="/" class="btn">⬅ Menu</a>
+
+<style>
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:6px;text-align:center}
+.total{font-weight:bold;background:#f5f5f5}
+</style>
+
+<table>
+<tr>
+    <th>No</th>
+    <th>Tanggal</th>
+    <th>Customer</th>
+    <th>Produk</th>
+    <th>Harga</th>
+    <th>Biaya</th>
+    <th>Upah</th>
+    <th>Laba</th>
+</tr>
+
+{% for d in data %}
+<tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ d.tgl_masuk[:16] }}</td>
+    <td>{{ d.nama_customer }}</td>
+    <td>{{ d.produk }}</td>
+    <td>Rp {{ "{:,}".format(d.harga) }}</td>
+    <td>Rp {{ "{:,}".format(d.total_biaya) }}</td>
+    <td>Rp {{ "{:,}".format(d.total_upah) }}</td>
+    <td>Rp {{ "{:,}".format(d.laba) }}</td>
+</tr>
+{% endfor %}
+
+<tr class="total">
+    <td colspan="4">TOTAL</td>
+    <td>Rp {{ "{:,}".format(total_harga) }}</td>
+    <td>Rp {{ "{:,}".format(total_biaya) }}</td>
+    <td>Rp {{ "{:,}".format(total_upah) }}</td>
+    <td>Rp {{ "{:,}".format(total_laba) }}</td>
+</tr>
+</table>
